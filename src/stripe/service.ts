@@ -9,16 +9,25 @@ export type StripeClientOperation =
   | "billing.meterEvents.create"
   | "billingPortal.sessions.create"
   | "checkout.sessions.create"
+  | "checkout.sessions.expire"
+  | "checkout.sessions.list"
   | "checkout.sessions.listLineItems"
   | "customers.create"
   | "customers.retrieve"
   | "invoices.createPreview"
+  | "invoices.list"
+  | "invoices.pay"
   | "invoices.retrieve"
   | "paymentMethods.retrieve"
   | "prices.list"
+  | "setupIntents.retrieve"
   | "subscriptions.list"
   | "subscriptions.retrieve"
   | "subscriptions.update"
+  | "subscriptionSchedules.create"
+  | "subscriptionSchedules.release"
+  | "subscriptionSchedules.retrieve"
+  | "subscriptionSchedules.update"
   | "webhooks.constructEventAsync";
 
 /** Suggested operations plus any SDK operation supplied by a consumer. */
@@ -55,8 +64,11 @@ export function makeStripeClient(config: StripeConfigOptions): StripeClient["Ser
 }
 
 /** Wrap an existing Stripe SDK client for explicit test and tool composition seams. */
-export function makeStripeClientFromSdk(client: Stripe): StripeClient["Service"] {
-  return makeStripeClientService(client, undefined);
+export function makeStripeClientFromSdk(
+  client: Stripe,
+  webhookSecret?: Redacted.Redacted<string>,
+): StripeClient["Service"] {
+  return makeStripeClientService(client, webhookSecret);
 }
 
 function makeStripeClientService(

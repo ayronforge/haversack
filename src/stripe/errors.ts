@@ -17,3 +17,13 @@ export class StripeConfigError extends Data.TaggedError("StripeConfigError")<{
 export class StripeWebhookError extends Data.TaggedError("StripeWebhookError")<{
   readonly cause: unknown;
 }> {}
+
+/** Stripe reported `has_more: true` without advancing the pagination cursor. */
+export class StripePaginationError extends Data.TaggedError("StripePaginationError")<{
+  readonly message: string;
+}> {}
+
+/** A Stripe object or metadata payload failed domain validation. */
+export class StripeValidationError extends Data.TaggedError("StripeValidationError")<{
+  readonly message: string;
+}> {}
